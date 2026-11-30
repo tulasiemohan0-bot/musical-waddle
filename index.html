@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff6f0">
+<title>Cupcake Studio | Bake, Decorate & Play</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--bg:#fff8f3;--surface:#fff;--primary:#9c526e;--primary-dark:#78394f;--accent:#f4a6a6;--accent-light:#ffe4df;--text:#44343a;--muted:#806f74;--border:#f1dcd9;--shadow:0 10px 30px rgba(116,65,79,.09);--green:#4d936f;--red:#c65c5c}
+body.dark{--bg:#241c23;--surface:#342832;--primary:#e5a0b8;--primary-dark:#f1b5ca;--accent:#a96983;--accent-light:#49303d;--text:#f8eaf0;--muted:#c4aeb8;--border:#513d4a;--shadow:0 10px 30px rgba(0,0,0,.2);--green:#8ac7a4;--red:#ed9696}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif;line-height:1.2}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}section{padding:80px 0;scroll-margin-top:90px}
+.container{width:min(1120px,90%);margin:auto}
+.eyebrow{color:var(--primary);font-weight:800;letter-spacing:2px;font-size:.75rem;text-transform:uppercase;margin-bottom:10px}
+.section-heading{font-size:clamp(2rem,4vw,2.8rem);color:var(--primary-dark);margin-bottom:12px}
+.section-intro{color:var(--muted);max-width:650px;margin-bottom:35px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:50px;background:var(--primary);color:white;padding:13px 25px;font-weight:800;font-size:.95rem;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:var(--primary-dark)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{color:white}
+header{position:sticky;top:0;z-index:1000;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 3px 15px #00000009}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:44px;height:44px;background:var(--accent-light);border-radius:14px;display:grid;place-items:center;font-size:25px}
+.logo h2{font-size:1.35rem;color:var(--primary-dark)}.logo small{display:block;font-size:.67rem;color:var(--muted);font-weight:600;letter-spacing:.4px}
+.nav-links{display:flex;gap:18px;align-items:center;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:700;color:var(--muted);transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-btn,.menu-btn{border:1px solid var(--border);background:var(--bg);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:18px}
+.menu-btn{display:none}
+.hero{overflow:hidden;padding:85px 0;background:linear-gradient(120deg,#fff0e9,#fce2e9,#fff3d9)}
+body.dark .hero{background:linear-gradient(120deg,#382631,#49303f,#46392c)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.hero h1{font-size:clamp(3rem,6vw,5rem);color:#753b53;margin:15px 0 20px}
+body.dark .hero h1{color:#f5c2d3}.hero h1 span{color:#d47e94}
+.hero p{max-width:520px;color:#72545e;font-size:1.05rem;margin-bottom:27px}
+body.dark .hero p{color:#e0c5d0}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{min-height:370px;background:#ffffff8c;border-radius:45% 55% 48% 52%;display:grid;place-items:center;position:relative}
+.hero-cupcake{font-size:clamp(120px,19vw,205px);filter:drop-shadow(0 20px 15px #78414f29);animation:float 3s ease-in-out infinite}
+.floating{position:absolute;font-size:35px;animation:float 3s ease-in-out infinite}
+.f1{top:12%;left:13%}.f2{top:20%;right:10%;animation-delay:.5s}.f3{bottom:15%;left:12%;animation-delay:1s}.f4{bottom:12%;right:15%;animation-delay:.7s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.hero-note{position:absolute;bottom:15px;background:white;color:#8c5268;border-radius:20px;padding:8px 17px;font-size:.8rem;font-weight:800}
+.section-top{text-align:center;margin-bottom:40px}.section-top .section-intro{margin:12px auto 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--border);padding:27px;border-radius:22px;box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.card-icon{width:60px;height:60px;background:var(--accent-light);border-radius:18px;display:grid;place-items:center;font-size:30px;margin-bottom:18px}
+.card h3{font-size:1.3rem;color:var(--primary-dark);margin-bottom:10px}
+.card p,.card li{color:var(--muted);font-size:.92rem}.card ul{padding-left:20px;margin-top:12px}.card li{margin-bottom:6px}
+.tip-box{margin-top:30px;padding:20px 24px;border-radius:16px;background:var(--accent-light);border-left:5px solid var(--primary);color:var(--text)}
+.tip-box strong{color:var(--primary-dark)}
+.recipe-section,.games-section{background:var(--surface)}
+.recipe-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:start}
+.recipe-visual{min-height:390px;background:linear-gradient(145deg,#ffe5dc,#f9d5e1);border-radius:28px;display:grid;place-items:center;font-size:150px}
+.recipe-list{list-style:none;display:grid;gap:12px}
+.recipe-list li{background:var(--bg);padding:14px 17px;border-radius:12px;display:flex;justify-content:space-between;gap:10px;color:var(--text);font-size:.92rem}
+.recipe-list span:last-child{color:var(--primary);font-weight:800;text-align:right}
+.steps{display:grid;gap:16px}.step{display:flex;gap:17px;align-items:flex-start}
+.step-number{flex-shrink:0;width:40px;height:40px;display:grid;place-items:center;background:var(--accent-light);color:var(--primary);border-radius:50%;font-weight:800}
+.step h3{margin-bottom:5px;font-size:1.05rem}.step p{color:var(--muted);font-size:.9rem}
+.decorate-section{background:linear-gradient(180deg,var(--bg),var(--accent-light))}
+.decorate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.decorate-item{background:var(--surface);border-radius:20px;padding:22px 12px;text-align:center;border:1px solid var(--border)}
+.decorate-item .emoji{font-size:46px;margin-bottom:10px}.decorate-item h3{color:var(--primary-dark);font-size:1.05rem}.decorate-item p{color:var(--muted);font-size:.82rem}
+.safety-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.safety-item{display:flex;gap:16px;padding:22px;background:var(--surface);border-radius:18px;border:1px solid var(--border)}
+.safety-item .emoji{font-size:30px}.safety-item h3{color:var(--primary-dark);font-size:1.05rem}.safety-item p{font-size:.88rem;color:var(--muted)}
+.warning-box{background:#fff0db;color:#744c28;padding:20px;border-radius:16px;margin-top:25px}
+body.dark .warning-box{background:#51402f;color:#ffe3b8}
+.game-card{background:var(--bg);border:1px solid var(--border);padding:28px;border-radius:24px;margin-bottom:25px}
+.game-label{display:inline-block;background:var(--accent-light);color:var(--primary);padding:5px 12px;border-radius:30px;font-size:.75rem;font-weight:800;margin-bottom:13px}
+.game-card h3{font-size:1.55rem;color:var(--primary-dark);margin-bottom:10px}
+.game-description{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.progress-track{height:9px;background:var(--border);border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:var(--primary);transition:width .3s}
+.game-status{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-weight:800}
+.question-box{background:var(--surface);padding:22px;border-radius:16px;margin:20px 0}
+.question-box h4{font-size:1.2rem;color:var(--text);margin-bottom:18px}
+.options{display:grid;gap:10px}
+.option-btn{background:var(--bg);border:2px solid var(--border);color:var(--text);padding:13px 16px;text-align:left;border-radius:12px;font-size:.9rem;transition:.2s}
+.option-btn:hover:not(:disabled){border-color:var(--primary);background:var(--accent-light)}
+.option-btn:disabled{cursor:default;opacity:.9}.option-btn.correct{border-color:var(--green);background:#4d936f1f}.option-btn.wrong{border-color:var(--red);background:#c65c5c1a}
+.feedback{display:none;padding:15px;margin-top:15px;border-radius:12px;font-size:.9rem}
+.feedback.show{display:block}.feedback.good{background:#4d936f1f;color:var(--green)}.feedback.bad{background:#c65c5c1a;color:var(--red)}
+.result-box{display:none;text-align:center;background:var(--accent-light);padding:25px;border-radius:18px;margin-top:18px}
+.result-box.show{display:block}.result-box .result-emoji{font-size:55px}.result-box h3{color:var(--primary-dark);margin:10px}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:50px}
+.avatar-area{background:linear-gradient(145deg,#ffe5dc,#f7d5e6);border-radius:30px;min-height:310px;display:grid;place-items:center}
+.avatar{width:170px;height:170px;background:white;border-radius:50%;display:grid;place-items:center;font-size:90px;box-shadow:0 12px 30px #0000001a}
+.about-content h2{margin-bottom:15px}.about-content p{color:var(--muted);margin-bottom:15px}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.about-tags span{background:var(--accent-light);color:var(--primary);border-radius:30px;padding:7px 14px;font-size:.8rem;font-weight:800}
+footer{background:#593646;color:white;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h3{font-size:1.35rem;margin-bottom:12px}footer p,footer a{color:#ead5dd;font-size:.88rem}
+footer ul{list-style:none}footer li{margin-bottom:7px}footer a:hover{color:white;text-decoration:underline}
+.footer-bottom{border-top:1px solid #ffffff33;padding-top:18px;text-align:center;font-size:.8rem;color:#e3c8d3}
+#backTop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--primary);color:white;font-size:22px;box-shadow:var(--shadow);display:none;z-index:900}
+#backTop.show{display:block}
+@media(max-width:950px){.nav-links{gap:10px}.nav-links a{font-size:.76rem}.logo h2{font-size:1.15rem}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.navbar{min-height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--surface);flex-direction:column;align-items:stretch;padding:15px 5%;border-bottom:1px solid var(--border);gap:0}.nav-links.open{display:flex}.nav-links a{display:block;padding:12px 0;font-size:.9rem}.hero{padding:55px 0}.hero-grid,.recipe-grid,.about-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.hero-cupcake{font-size:145px}section{padding:60px 0}.decorate-grid{grid-template-columns:repeat(2,1fr)}.safety-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.about-grid{gap:25px}}
+@media(max-width:480px){.grid-3{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero h1{font-size:2.8rem}.game-card{padding:17px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="container navbar">
+<a href="#home" class="logo"><div class="logo-icon">🧁</div><div><h2>Cupcake Studio</h2><small>BAKE • DECORATE • ENJOY</small></div></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#recipe">Baking Guide</a></li><li><a href="#decorating">Decoration</a></li><li><a href="#safety">Kitchen Safety</a></li><li><a href="#games">Scenario Games</a></li><li><a href="#about">About Me</a></li>
+</ul><div class="nav-actions"><button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button></div>
+</div></header>
+
+<section class="hero" id="home"><div class="container hero-grid"><div>
+<div class="eyebrow">✨ WELCOME TO CUPCAKE STUDIO</div><h1>Life is better with <span>cupcakes!</span></h1>
+<p>Discover the joy of baking with our simple cupcake recipes, creative decorating ideas and useful kitchen safety tips. Learn, experiment and become a little cupcake artist!</p>
+<div class="hero-buttons"><a href="#ingredients" class="btn">Start Exploring →</a><a href="#games" class="btn btn-outline">Play Games 🎮</a></div>
+</div><div class="hero-art"><span class="floating f1">🍓</span><span class="floating f2">✨</span><span class="floating f3">🍒</span><span class="floating f4">💗</span><div class="hero-cupcake">🧁</div><div class="hero-note">A little sweetness goes a long way!</div></div></div></section>
+
+<section id="ingredients"><div class="container">
+<div class="section-top"><div class="eyebrow">THE BASICS</div><h2 class="section-heading">Let's Meet the Ingredients! 🍰</h2><p class="section-intro">Every delicious cupcake starts with a few simple ingredients. Here's what you need to prepare before baking.</p></div>
+<div class="grid-3">
+<div class="card"><div class="card-icon">🌾</div><h3>Plain Flour</h3><p>Provides the structure of your cupcakes and helps create a soft, fluffy texture.</p></div>
+<div class="card"><div class="card-icon">🥚</div><h3>Eggs</h3><p>Help bind the ingredients together and give the cupcakes their structure.</p></div>
+<div class="card"><div class="card-icon">🧈</div><h3>Butter</h3><p>Adds richness, flavour and a lovely soft texture to your cupcakes.</p></div>
+<div class="card"><div class="card-icon">🍬</div><h3>Sugar</h3><p>Adds sweetness and helps create a light, tender cupcake.</p></div>
+<div class="card"><div class="card-icon">🥛</div><h3>Milk</h3><p>Adds moisture and helps make the cupcake mixture smooth.</p></div>
+<div class="card"><div class="card-icon">🧁</div><h3>Baking Powder</h3><p>Helps the cupcakes rise and become light and fluffy.</p></div>
+</div><div class="tip-box">💡 <strong>Baker's Tip:</strong> Measure your ingredients carefully before starting. Baking is a science, so the correct measurements make a big difference!</div>
+</div></section>
+
+<section class="recipe-section" id="recipe"><div class="container">
+<div class="section-top"><div class="eyebrow">STEP-BY-STEP TUTORIAL</div><h2 class="section-heading">Your First Cupcake Recipe 🥣</h2><p class="section-intro">Ready to bake? Follow this beginner-friendly recipe to make approximately 12 delicious vanilla cupcakes.</p></div>
+<div class="recipe-grid"><div><div class="recipe-visual">🧁</div><div class="tip-box"><strong>Recipe Information</strong><p>⏰ Preparation: 15 minutes</p><p>🔥 Baking: 18–22 minutes</p><p>🍰 Quantity: 12 cupcakes</p><p>⭐ Difficulty: Beginner</p></div></div>
+<div><h3 style="font-size:1.5rem;color:var(--primary-dark);margin-bottom:17px">Ingredients Checklist</h3>
+<ul class="recipe-list"><li><span>Plain flour</span><span>125 g</span></li><li><span>Butter</span><span>125 g</span></li><li><span>Caster sugar</span><span>125 g</span></li><li><span>Eggs</span><span>2 medium</span></li><li><span>Milk</span><span>2 tablespoons</span></li><li><span>Baking powder</span><span>1 teaspoon</span></li><li><span>Vanilla extract</span><span>1 teaspoon</span></li></ul>
+<h3 style="font-size:1.5rem;color:var(--primary-dark);margin:30px 0 20px">How to Bake</h3>
+<div class="steps">
+<div class="step"><div class="step-number">1</div><div><h3>Prepare Your Kitchen</h3><p>Wash your hands, gather your ingredients and preheat the oven to 180°C (160°C fan).</p></div></div>
+<div class="step"><div class="step-number">2</div><div><h3>Mix Butter and Sugar</h3><p>Beat the butter and sugar together until the mixture becomes pale and fluffy.</p></div></div>
+<div class="step"><div class="step-number">3</div><div><h3>Add Eggs and Vanilla</h3><p>Add the eggs one at a time, followed by the vanilla extract. Mix well.</p></div></div>
+<div class="step"><div class="step-number">4</div><div><h3>Add Dry Ingredients</h3><p>Fold in the flour and baking powder, then add the milk until just combined.</p></div></div>
+<div class="step"><div class="step-number">5</div><div><h3>Fill the Cupcake Cases</h3><p>Spoon the mixture evenly into cupcake cases, filling each about two-thirds full.</p></div></div>
+<div class="step"><div class="step-number">6</div><div><h3>Bake and Cool</h3><p>Bake for 18–22 minutes until cooked through. Ask an adult to help handle the hot tray. Allow the cupcakes to cool completely.</p></div></div>
+</div><div class="tip-box">🎉 <strong>Congratulations!</strong> Your vanilla cupcakes are ready for the most exciting part: decorating!</div>
+</div></div></div></section>
+
+<section class="decorate-section" id="decorating"><div class="container">
+<div class="section-top"><div class="eyebrow">LET YOUR CREATIVITY SHINE</div><h2 class="section-heading">The Art of Cupcake Decorating 🎀</h2><p class="section-intro">Decorating is where your imagination comes to life. Explore different toppings, colours and styles.</p></div>
+<div class="decorate-grid">
+<div class="decorate-item"><div class="emoji">🍥</div><h3>Buttercream</h3><p>Create beautiful swirls using a piping bag.</p></div><div class="decorate-item"><div class="emoji">🌈</div><h3>Food Colours</h3><p>Add colourful designs using food colouring.</p></div><div class="decorate-item"><div class="emoji">🍓</div><h3>Fresh Fruits</h3><p>Use strawberries and berries for freshness.</p></div><div class="decorate-item"><div class="emoji">✨</div><h3>Sprinkles</h3><p>Make cupcakes fun with colourful sprinkles.</p></div><div class="decorate-item"><div class="emoji">🍫</div><h3>Chocolate</h3><p>Add chocolate chips or chocolate decorations.</p></div><div class="decorate-item"><div class="emoji">🌸</div><h3>Floral Designs</h3><p>Create pretty flower-inspired decorations.</p></div><div class="decorate-item"><div class="emoji">🦄</div><h3>Fantasy Theme</h3><p>Try magical colours and playful decorations.</p></div><div class="decorate-item"><div class="emoji">🎂</div><h3>Birthday Theme</h3><p>Design special cupcakes for celebrations.</p></div>
+</div><div class="tip-box">💗 <strong>Creative Challenge:</strong> Try combining two or three colours to create your own unique cupcake design!</div>
+</div></section>
+
+<section id="safety"><div class="container">
+<div class="section-top"><div class="eyebrow">BAKE SMART, STAY SAFE</div><h2 class="section-heading">Kitchen Safety First! 🧤</h2><p class="section-intro">A clean and safe kitchen makes baking more enjoyable. Remember these important habits whenever you bake.</p></div>
+<div class="safety-grid">
+<div class="safety-item"><div class="emoji">🧼</div><div><h3>Wash Your Hands</h3><p>Wash your hands with soap and water before handling food and after touching raw eggs.</p></div></div>
+<div class="safety-item"><div class="emoji">🧹</div><div><h3>Keep Your Workspace Clean</h3><p>Clean your surfaces and equipment before and after preparing ingredients.</p></div></div>
+<div class="safety-item"><div class="emoji">🔥</div><div><h3>Be Careful with the Oven</h3><p>Ask an adult to help when using the oven and handling hot baking trays.</p></div></div>
+<div class="safety-item"><div class="emoji">🥚</div><div><h3>Handle Ingredients Properly</h3><p>Keep raw eggs separate from ready-to-eat foods and never taste uncooked batter.</p></div></div>
+<div class="safety-item"><div class="emoji">🔪</div><div><h3>Use Equipment Carefully</h3><p>Use kitchen tools correctly and ask for help with sharp equipment.</p></div></div>
+<div class="safety-item"><div class="emoji">🧊</div><div><h3>Store Food Correctly</h3><p>Refrigerate perishable ingredients and finished cupcakes with suitable toppings.</p></div></div>
+</div><div class="warning-box">⚠️ <strong>Important Reminder:</strong> Never leave an oven unattended. Always follow the appliance instructions and have a responsible adult nearby when baking.</div>
+</div></section>
+
+<section class="games-section" id="games"><div class="container">
+<div class="section-top"><div class="eyebrow">LEARN THROUGH PLAY</div><h2 class="section-heading">Cupcake Scenario Games 🎮</h2><p class="section-intro">Think you have what it takes to become a cupcake master? Test your knowledge with these two interactive challenges!</p></div>
+<div class="game-card"><span class="game-label">GAME 01 · DECISION-MAKING</span><h3>👩‍🍳 The Cupcake Kitchen Adventure</h3><p class="game-description">You are today's cupcake chef! Make the right decisions as you prepare a delicious batch of cupcakes. Every choice matters.</p>
+<div class="game-status"><span id="storyProgress">Situation 1 of 5</span><span id="storyScore">⭐ Score: 0</span></div><div class="progress-track"><div class="progress-fill" id="storyBar"></div></div>
+<div class="question-box" id="storyQuestion"><h4 id="storyTitle">Your baking adventure is about to begin!</h4><div class="options" id="storyOptions"></div><div class="feedback" id="storyFeedback"></div></div>
+<div class="result-box" id="storyResult"><div class="result-emoji" id="storyResultEmoji">🧁</div><h3 id="storyResultTitle">Adventure Complete!</h3><p id="storyResultText"></p><br><button class="btn" onclick="restartStory()">Play Again ↻</button></div>
+</div>
+<div class="game-card"><span class="game-label">GAME 02 · SPOT THE RIGHT CHOICE</span><h3>🔍 Cupcake Smart Chef Challenge</h3><p class="game-description">Read each kitchen situation carefully and select the safest or most appropriate action. Can you earn all the points?</p>
+<div class="game-status"><span id="quizProgress">Question 1 of 6</span><span id="quizScore">⭐ Score: 0</span></div><div class="progress-track"><div class="progress-fill" id="quizBar"></div></div>
+<div class="question-box" id="quizQuestion"><h4 id="quizTitle"></h4><div class="options" id="quizOptions"></div><div class="feedback" id="quizFeedback"></div></div>
+<div class="result-box" id="quizResult"><div class="result-emoji" id="quizResultEmoji">🏆</div><h3 id="quizResultTitle">Challenge Complete!</h3><p id="quizResultText"></p><br><button class="btn" onclick="restartQuiz()">Play Again ↻</button></div>
+</div>
+</div></section>
+
+<section id="about"><div class="container about-grid">
+<div class="avatar-area"><div class="avatar">👩🏻‍🍳</div></div>
+<div class="about-content"><div class="eyebrow">GET TO KNOW THE CREATOR</div><h2 class="section-heading">Hello, I'm the Creator! 💗</h2>
+<p>Welcome to my little baking corner! I am a foundation student who enjoys creativity, learning and exploring new ideas. This website was created to introduce beginners to the wonderful world of cupcake baking.</p>
+<p>I chose this topic because cupcakes are fun, colourful and enjoyable to make. Through this website, I hope visitors can learn basic baking skills, discover creative decorating ideas and understand the importance of kitchen safety.</p>
+<p>My goal is to make learning about baking simple, interactive and enjoyable for everyone!</p>
+<div class="about-tags"><span>🎓 Foundation Student</span><span>🎨 Creative Learner</span><span>🧁 Cupcake Enthusiast</span></div>
+</div></div></section>
+
+<footer><div class="container"><div class="footer-grid">
+<div><h3>🧁 Cupcake Studio</h3><p>Bake something sweet, decorate with love and enjoy every little moment.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#games">Scenario Games</a></li><li><a href="#about">About Me</a></li></ul></div>
+<div><h3>Explore More</h3><ul><li><a href="#recipe">Baking Guide</a></li><li><a href="#decorating">Decoration Ideas</a></li><li><a href="#safety">Kitchen Safety</a></li><li><a href="#games">Play & Learn</a></li></ul></div>
+</div><div class="footer-bottom"><p>© 2026 Cupcake Studio. All rights reserved.</p><p>Created by [Your Name] | [Subject / Course Name]</p><p style="margin-top:8px">Made with 🩷 and a little sugar!</p></div></div></footer>
+<button id="backTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{navLinks.classList.toggle('open');menuToggle.textContent=navLinks.classList.contains('open')?'✕':'☰'});
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.textContent='☰'}));
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');themeToggle.textContent=dark?'☀️':'🌙';localStorage.setItem('cupcakeTheme',dark?'dark':'light')});
+if(localStorage.getItem('cupcakeTheme')==='dark'){document.body.classList.add('dark');themeToggle.textContent='☀️'}
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>backTop.classList.toggle('show',window.scrollY>400));
+
+const storyData=[
+{title:'Situation 1: Time to Prepare! 🧼',question:'You are ready to start baking. What should you do first?',options:['Start mixing ingredients immediately.','Wash your hands and clean your workspace.','Taste all the ingredients first.'],correct:1,feedback:'Great decision! Washing your hands and cleaning your workspace helps prevent food contamination.'},
+{title:'Situation 2: The Missing Ingredient! 🥚',question:'You realise that you have not prepared your eggs. What should you do?',options:['Get fresh eggs and check that they are suitable for use.','Ignore the recipe and leave them out without considering the result.','Use any eggs you find, even if they are damaged.'],correct:0,feedback:'Correct! Always check your ingredients and make sure they are fresh and safe to use.'},
+{title:'Situation 3: Mixing Time! 🥣',question:'Your cupcake batter is ready. What is the best next step?',options:['Fill the cupcake cases completely.','Throw away the batter.','Fill each cupcake case about two-thirds full.'],correct:2,feedback:'Excellent! Leaving space allows the cupcakes to rise properly during baking.'},
+{title:'Situation 4: The Oven is Ready! 🔥',question:'Your cupcakes are baked. How should you remove the hot tray?',options:['Use your bare hands quickly.','Ask an adult to help and use suitable oven gloves.','Pull the tray out with a kitchen towel that is wet.'],correct:1,feedback:'Well done! Hot trays can cause burns. Use proper oven gloves and adult supervision.'},
+{title:'Situation 5: Decoration Time! 🍓',question:'Your cupcakes have cooled. Which action is best?',options:['Decorate them with clean utensils and suitable toppings.','Place the decorations on a dirty surface.','Use unwashed fruit as toppings.'],correct:0,feedback:'Amazing! Clean utensils and properly washed fruit help keep your cupcakes safe and delicious.'}
+];
+let storyIndex=0,storyPoints=0;
+function renderStory(){const d=storyData[storyIndex];document.getElementById('storyTitle').textContent=d.title+' '+d.question;document.getElementById('storyProgress').textContent=`Situation ${storyIndex+1} of ${storyData.length}`;document.getElementById('storyScore').textContent=`⭐ Score: ${storyPoints}`;document.getElementById('storyBar').style.width=`${storyIndex/storyData.length*100}%`;const box=document.getElementById('storyOptions');box.innerHTML='';const f=document.getElementById('storyFeedback');f.className='feedback';f.textContent='';d.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=o;b.addEventListener('click',()=>selectStory(i));box.appendChild(b)})}
+function selectStory(choice){const d=storyData[storyIndex],buttons=document.querySelectorAll('#storyOptions button'),f=document.getElementById('storyFeedback');buttons.forEach((b,i)=>{b.disabled=true;if(i===d.correct)b.classList.add('correct');if(i===choice&&choice!==d.correct)b.classList.add('wrong')});if(choice===d.correct){storyPoints+=20;f.className='feedback show good';f.textContent='✓ Correct choice! '+d.feedback}else{f.className='feedback show bad';f.textContent='✗ Not quite! '+d.feedback}document.getElementById('storyScore').textContent=`⭐ Score: ${storyPoints}`;const next=document.createElement('button');next.className='btn';next.style.marginTop='15px';next.textContent=storyIndex===storyData.length-1?'See My Results →':'Next Situation →';next.addEventListener('click',()=>{storyIndex++;if(storyIndex<storyData.length)renderStory();else finishStory()});f.append(document.createElement('br'),next)}
+function finishStory(){document.getElementById('storyQuestion').style.display='none';document.getElementById('storyResult').classList.add('show');document.getElementById('storyBar').style.width='100%';let title,emoji,message;if(storyPoints===100){title='Perfect Cupcake Chef!';emoji='🏆';message='Amazing! You made all the right decisions. You are a cupcake superstar!'}else if(storyPoints>=60){title='Great Baking Skills!';emoji='🧁';message='Well done! You made many good decisions. Keep practising your baking knowledge.'}else{title='Keep Learning, Little Baker!';emoji='💗';message='Every baker learns through practice. Review the baking and safety tips and try again!'}document.getElementById('storyResultTitle').textContent=title;document.getElementById('storyResultEmoji').textContent=emoji;document.getElementById('storyResultText').textContent=`Your final score is ${storyPoints}/100. ${message}`}
+function restartStory(){storyIndex=0;storyPoints=0;document.getElementById('storyQuestion').style.display='block';document.getElementById('storyResult').classList.remove('show');renderStory()}
+renderStory();
+
+const quizData=[
+{question:'1. What should you do before touching any food?',options:['Wash your hands with soap and water.','Put on jewellery.','Taste the ingredients.'],correct:0,explanation:'Clean hands help prevent the spread of germs.'},
+{question:'2. Which ingredient helps cupcakes rise?',options:['Chocolate chips','Baking powder','Food colouring'],correct:1,explanation:'Baking powder releases gas during baking, helping cupcakes rise.'},
+{question:'3. How much batter should you put into each cupcake case?',options:['Fill it completely.','Fill it about two-thirds full.','Leave it empty.'],correct:1,explanation:'Leaving room allows the batter to rise without overflowing.'},
+{question:'4. What should you do when handling a hot baking tray?',options:['Use bare hands.','Ask an adult for help and use oven gloves.','Use a wet cloth.'],correct:1,explanation:'Oven gloves and adult supervision help prevent burns.'},
+{question:'5. When is the best time to add buttercream?',options:['Before baking.','While the cupcakes are still hot.','After the cupcakes have cooled completely.'],correct:2,explanation:'Buttercream can melt on warm cupcakes, so allow them to cool first.'},
+{question:'6. How should you store cupcakes with perishable toppings?',options:['Leave them in direct sunlight.','Keep them refrigerated as appropriate.','Store them beside the oven.'],correct:1,explanation:'Refrigeration helps keep perishable toppings safe.'}
+];
+let quizIndex=0,quizPoints=0;
+function renderQuiz(){const d=quizData[quizIndex];document.getElementById('quizTitle').textContent=d.question;document.getElementById('quizProgress').textContent=`Question ${quizIndex+1} of ${quizData.length}`;document.getElementById('quizScore').textContent=`⭐ Score: ${quizPoints}`;document.getElementById('quizBar').style.width=`${quizIndex/quizData.length*100}%`;const box=document.getElementById('quizOptions');box.innerHTML='';const f=document.getElementById('quizFeedback');f.className='feedback';f.textContent='';d.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=o;b.addEventListener('click',()=>selectQuiz(i));box.appendChild(b)})}
+function selectQuiz(choice){const d=quizData[quizIndex],buttons=document.querySelectorAll('#quizOptions button'),f=document.getElementById('quizFeedback');buttons.forEach((b,i)=>{b.disabled=true;if(i===d.correct)b.classList.add('correct');if(i===choice&&choice!==d.correct)b.classList.add('wrong')});if(choice===d.correct){quizPoints+=10;f.className='feedback show good';f.textContent='✓ Correct! '+d.explanation}else{f.className='feedback show bad';f.textContent='✗ Not quite! '+d.explanation}document.getElementById('quizScore').textContent=`⭐ Score: ${quizPoints}`;const next=document.createElement('button');next.className='btn';next.style.marginTop='15px';next.textContent=quizIndex===quizData.length-1?'Finish Challenge →':'Next Question →';next.addEventListener('click',()=>{quizIndex++;if(quizIndex<quizData.length)renderQuiz();else finishQuiz()});f.append(document.createElement('br'),next)}
+function finishQuiz(){document.getElementById('quizQuestion').style.display='none';document.getElementById('quizResult').classList.add('show');document.getElementById('quizBar').style.width='100%';let title,emoji,message;if(quizPoints===60){title='Cupcake Genius!';emoji='👑';message='Perfect score! You know your baking facts brilliantly.'}else if(quizPoints>=30){title='Well Done, Smart Chef!';emoji='🌟';message='Great effort! You have learnt some important baking skills.'}else{title='Keep Practising!';emoji='🧁';message='Do not give up! Explore the website and try the challenge again.'}document.getElementById('quizResultTitle').textContent=title;document.getElementById('quizResultEmoji').textContent=emoji;document.getElementById('quizResultText').textContent=`Your final score is ${quizPoints}/60. ${message}`}
+function restartQuiz(){quizIndex=0;quizPoints=0;document.getElementById('quizQuestion').style.display='block';document.getElementById('quizResult').classList.remove('show');renderQuiz()}
+renderQuiz();
+
+const pageSections=document.querySelectorAll('section[id]'),navItems=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let current='';pageSections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id});navItems.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)})});
+</script>
+</body>
+</html>
